@@ -47,8 +47,8 @@ h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:0;color:var(--forest)}
 .bar:hover,.bar.selected{background:var(--soft)}
 .bar.selected{box-shadow:inset 4px 0 var(--yellow)}
 .bar-label{font-size:.86rem;line-height:1.25}
-.track{height:13px;border-radius:30px;background:#eaf0e8;overflow:hidden}
-.fill{height:100%;border-radius:30px;background:var(--leaf);transition:width .45s ease}
+.track{display:block;width:100%;height:13px;border-radius:30px;background:#eaf0e8;overflow:hidden}
+.fill{display:block;height:100%;border-radius:30px;background:var(--leaf);transition:width .45s ease}
 .bar-value{text-align:right;font-size:.85rem;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
 .detail{background:var(--forest);color:white;border-radius:16px;padding:19px;min-height:190px}
 .detail .eyebrow{font-size:.7rem;letter-spacing:.12em;color:var(--yellow);font-weight:800}
@@ -86,6 +86,28 @@ footer{padding-top:18px;color:var(--muted);font-size:.76rem}
 @media(max-width:740px){.chart-layout,.model-layout{grid-template-columns:1fr}.detail{min-height:150px}.heading{display:block}.year-tag{display:inline-block;margin-top:9px}}
 @media(max-width:540px){.wrap{padding:16px 12px 35px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.bar{grid-template-columns:minmax(92px,125px) 1fr 54px;gap:7px;padding:9px 4px}.bar-label{font-size:.77rem}.bar-value{font-size:.78rem}.split{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+.network-wrap{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 42%,#f7faf4 0%,#e6eee5 65%,#dce7dc 100%);min-height:570px;padding:12px;touch-action:pan-y}
+.network-stage{position:relative;width:100%;height:545px;overflow:hidden;border-radius:14px;cursor:grab;touch-action:none}
+.network-stage.dragging{cursor:grabbing}
+#networkCanvas{position:absolute;inset:0;width:100%;height:100%}
+.network-bubbles{position:absolute;inset:0;pointer-events:none}
+.network-node{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;border:1px solid #d5e0d4;border-radius:999px;background:linear-gradient(145deg,#fff 0%,#f1f5ee 100%);color:#203329;padding:8px 13px;min-width:92px;max-width:145px;box-shadow:0 7px 18px #20332925, inset 0 1px 0 #fff;font-weight:750;font-size:.78rem;line-height:1.15;text-align:center;white-space:normal;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.network-node .node-sub{display:block;font-size:.65rem;font-weight:500;color:#68776c;margin-top:3px}
+.network-node.central{background:linear-gradient(145deg,#315f42,#173b29);border:2px solid #d4e4c9;color:#fff;min-width:142px;font-size:.9rem;box-shadow:0 9px 25px #173b2966}
+.network-node.central .node-sub{color:#e1ecdc}
+.network-node.active{border:2px solid #b18e13;box-shadow:0 0 0 4px #f2d35e55,0 8px 20px #20332935}
+.network-node:hover{box-shadow:0 0 0 3px #f2d35e88,0 8px 20px #20332935}
+.network-detail{margin-top:13px;background:var(--forest);color:white;border-radius:14px;padding:15px}
+.network-detail b{color:var(--yellow)}.network-detail p{margin:5px 0 0;color:#e0e9e1;font-size:.88rem}
+.network-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.network-hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+@media(max-width:650px){.network-wrap{padding:7px;min-height:440px}.network-stage{height:430px}.network-node{font-size:.68rem;min-width:75px;max-width:112px;padding:7px 9px}.network-node .node-sub{font-size:.57rem}.network-node.central{min-width:116px;font-size:.78rem}}
+.author{font-weight:750;color:var(--forest)}
+@media(max-width:650px){.tree-map{grid-template-columns:1fr}.tree-art{min-height:350px;transform:scale(.88);margin:-15px 0}.tree-topics{grid-template-columns:1fr 1fr}.tree-topic:before{display:none}.tree-wrap{padding:10px}.tree-topic{padding:10px}.tree-topic span{font-size:.73rem}}
+@media(max-width:420px){.tree-topics{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -102,15 +124,16 @@ footer{padding-top:18px;color:var(--muted);font-size:.76rem}
 <div class="stat"><strong>78.6%</strong><span>Cannot try products before buying (2019)</span></div>
 </section>
 <nav aria-label="Presentation sections">
-<button class="active" data-page="global" aria-pressed="true">Global companies</button>
+<button class="active" data-page="model" aria-pressed="true">3D connection network</button>
+<button data-page="growth" aria-pressed="false">Growth</button>
+<button data-page="global" aria-pressed="false">Global companies</button>
+<button data-page="countries" aria-pressed="false">Countries</button>
 <button data-page="germany" aria-pressed="false">What people buy</button>
 <button data-page="reasons" aria-pressed="false">Advantages</button>
 <button data-page="disadvantages" aria-pressed="false">Disadvantages</button>
-<button data-page="growth" aria-pressed="false">Growth</button>
-<button data-page="model" aria-pressed="false">3D package</button>
 </nav>
 
-<section id="global" class="page active">
+<section id="global" class="page">
 <div class="panel">
 <div class="heading"><div><h2>The world's 10 biggest online retailers</h2><p>Gross merchandise value of B2C e-commerce companies, 2020</p></div><span class="year-tag">BILLION US DOLLARS</span></div>
 <div class="chart-layout"><div><div class="chart" id="chartGlobal"></div></div><aside class="detail" id="detailGlobal"></aside></div>
@@ -122,6 +145,13 @@ footer{padding-top:18px;color:var(--muted);font-size:.76rem}
 <div class="heading"><div><h2>What do Germans buy online?</h2><p>Goods and services ordered online in the previous 12 months</p></div><span class="year-tag">2014 · 12,000 HOUSEHOLDS</span></div>
 <div class="chart-layout"><div class="chart" id="chartGoods"></div><aside class="detail" id="detailGoods"></aside></div>
 <div class="source">Source shown in the original graphic: Statista; 12,000 households surveyed in April/May 2014.</div>
+</div></section>
+
+<section id="countries" class="page">
+<div class="panel">
+<div class="heading"><div><h2>Which countries shop online the most?</h2><p>Share of online consumer goods purchases in 2024, as shown in the supplied infographic</p></div><span class="year-tag">2024 · DATAREPORTAL</span></div>
+<div class="chart-layout"><div class="chart" id="chartCountries"></div><aside class="detail" id="detailCountries"></aside></div>
+<div class="source">Source: DataReportal, as credited in the supplied Visual Capitalist infographic. The values describe the share shown in that graphic; they are not the percentage of each country's population.</div>
 </div></section>
 
 <section id="reasons" class="page">
@@ -167,22 +197,25 @@ footer{padding-top:18px;color:var(--muted);font-size:.76rem}
 </div>
 </section>
 
-<section id="model" class="page">
+<section id="model" class="page active">
 <div class="panel">
-<div class="heading"><div><h2>From click to delivery</h2><p>A simple 3D model of an online shopping package</p></div><span class="year-tag">INTERACTIVE MODEL</span></div>
-<div class="model-layout">
-<div class="stage" id="stage" aria-label="Drag to rotate the 3D package"><div class="cube" id="cube">
-<div class="face front">BOX</div><div class="face back">SHOP</div><div class="face right">→</div><div class="face left">€</div><div class="face top">ONLINE</div><div class="face bottom">✓</div>
-</div></div>
-<div class="model-copy"><h2>How it works</h2><p>First, a customer chooses a product online. The shop processes the order, packs the item and sends it to the customer.</p>
-<p><b>Try it:</b> Drag the package with your finger or use the buttons.</p>
-<div class="actions"><button class="action primary" id="turnLeft">Turn left</button><button class="action primary" id="turnRight">Turn right</button><button class="action" id="reset">Reset</button></div>
-<label for="angle">Rotation</label><input id="angle" type="range" min="0" max="360" value="0">
+<div class="heading"><div><h2>3D connection network of online shopping</h2><p>A realistic 3D network: only meaningful real-world relationships are connected</p></div><span class="year-tag">INTERACTIVE 3D NETWORK</span></div>
+<div class="network-wrap">
+ <div class="network-stage" id="networkStage" aria-label="Interactive three-dimensional online shopping connection network. Drag to rotate and tap a bubble for details.">
+  <canvas id="networkCanvas"></canvas>
+  <div class="network-bubbles" id="networkBubbles"></div>
+ </div>
+ <div class="network-detail" id="networkDetail"><b>Online shopping</b><p>Online shopping connects customers, shops, payment systems, advertising, data, warehouses, delivery companies and the environment. These connections influence one another rather than forming a single straight line.</p></div>
 </div>
-</div>
+<div class="network-controls"><button class="action primary" id="networkSpin">Pause rotation</button>
+<button class="action" id="networkZoomOut" aria-label="Zoom out">− Zoom out</button>
+<button class="action" id="networkZoomIn" aria-label="Zoom in">+ Zoom in</button>
+<button class="action" id="networkReset">Reset view</button>
+<span class="network-hint" id="networkZoomLabel">Zoom: 100%</span></div>
+<p class="network-hint">Drag with one finger to rotate. Pinch with two fingers or use the zoom buttons to zoom in and out. Only the most important real-world relationships are shown; tap a bubble to explore it.</p>
 </div></section>
 <div class="note"><b>Note:</b> The statistics come from different years and surveys. They should not be treated as one single survey or compared directly.</div>
-<footer>Interactive presentation for English class · Tap any chart bar or year to explore the data.</footer>
+<footer>Interactive presentation for English class · Tap any chart bar or year to explore the data.<br><span class="author">Created by Joshua Palme</span></footer>
 </main>
 <script>
 const data={
@@ -193,7 +226,9 @@ goods:{chart:'chartGoods',detail:'detailGoods',unit:'%',items:[
 reasons:{chart:'chartReasons',detail:'detailReasons',unit:'%',items:[
 ['No opening-hour restrictions',77,'People can shop at any time.'],['Home delivery',76,'Products are delivered to the customer.'],['Time savings',67,'There is no need to travel to a shop.'],['Greater product variety',66,'Customers can choose from more options.'],['Products not in local stores',53,'Some products are only easy to find online.'],['Lower prices',52,'Prices can be compared online.'],['More product information',50,'Customers can read details and reviews.'],['Extra discounts',31,'Online shops may offer special discounts.'],['Right of withdrawal',28,'Listed as an advantage in the original graphic.'],['No shops nearby',22,'Useful when there are no local shops.']]},
 dis:{chart:'chartDis',detail:'detailDis',unit:'%',items:[
-['Cannot try products first',78.6,'The most frequently mentioned disadvantage.'],['Shipping costs',61.6,'Delivery can add extra costs.'],['No personal advice or service',43.8,'Customers may miss face-to-face advice.'],['Complicated returns',33.6,'Returning an item can be inconvenient.'],['Longer delivery times',26.1,'Customers have to wait for the product.'],['High minimum order value',25.9,'Some shops require a minimum purchase.'],['Other',3.7,'Other disadvantages mentioned by respondents.']]}
+['Cannot try products first',78.6,'The most frequently mentioned disadvantage.'],['Shipping costs',61.6,'Delivery can add extra costs.'],['No personal advice or service',43.8,'Customers may miss face-to-face advice.'],['Complicated returns',33.6,'Returning an item can be inconvenient.'],['Longer delivery times',26.1,'Customers have to wait for the product.'],['High minimum order value',25.9,'Some shops require a minimum purchase.'],['Other',3.7,'Other disadvantages mentioned by respondents.']]},
+countries:{chart:'chartCountries',detail:'detailCountries',unit:'%',items:[
+['United States',33.7,'Highest value in the supplied 2024 infographic.'],['China',31.2,'Second-highest value in the supplied infographic.'],['United Kingdom',23.2,'Third-highest value in the supplied infographic.'],['South Korea',22.0,'Share shown in the 2024 infographic.'],['Netherlands',20.9,'Share shown in the 2024 infographic.'],['Canada',17.9,'Share shown in the 2024 infographic.'],['Worldwide',17.3,'Worldwide comparison value in the graphic.'],['Japan',16.2,'Share shown in the 2024 infographic.'],['Italy',14.9,'Share shown in the 2024 infographic.'],['Germany',14.6,'Germany value in the supplied infographic.'],['Norway',14.5,'Share shown in the 2024 infographic.'],['Ireland',14.0,'Share shown in the 2024 infographic.'],['Sweden',14.0,'Share shown in the 2024 infographic.'],['Australia',13.8,'Share shown in the 2024 infographic.'],['France',13.4,'Share shown in the 2024 infographic.'],['Spain',13.3,'Share shown in the 2024 infographic.'],['Denmark',13.3,'Share shown in the 2024 infographic.'],['Poland',13.3,'Share shown in the 2024 infographic.'],['Argentina',13.2,'Share shown in the 2024 infographic.'],['Austria',12.9,'Share shown in the 2024 infographic.'],['Finland',12.8,'Share shown in the 2024 infographic.'],['Czechia',12.7,'Share shown in the 2024 infographic.'],['Singapore',12.2,'Share shown in the 2024 infographic.'],['Thailand',11.4,'Share shown in the 2024 infographic.'],['Switzerland',11.3,'Share shown in the 2024 infographic.'],['Chile',11.0,'Share shown in the 2024 infographic.']]}
 };
 const fmt=n=>String(n).replace('.',',');
 function showDetail(box,title,value,unit,desc,extra='Value from the supplied infographic.'){
@@ -213,7 +248,7 @@ function drawBars(key){
   if(index===0){b.classList.add('selected');showDetail(detail,item[0],item[1],d.unit,item[2],item[3]||'Value from the supplied infographic.');}
  });
 }
-drawBars('global');drawBars('goods');drawBars('reasons');drawBars('dis');
+drawBars('global');drawBars('goods');drawBars('reasons');drawBars('dis');drawBars('countries');
 document.querySelectorAll('nav button').forEach(button=>{
  button.addEventListener('click',()=>{
   document.querySelectorAll('nav button').forEach(x=>{x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',x===button?'true':'false');});
@@ -237,16 +272,135 @@ function drawTimeline(id,info,values,unit,description){
 }
 drawTimeline('worldTime','worldInfo',world,'bn USD',(y,v)=>'Global retail e-commerce sales in '+y.replace('*','')+' were '+v.toLocaleString('en-US')+' billion US dollars.');
 drawTimeline('deTime','deInfo',germany,'bn EUR',(y,v)=>'German net online retail sales in '+y+' were '+fmt(v)+' billion euros.');
-const stage=document.getElementById('stage'),cube=document.getElementById('cube'),angle=document.getElementById('angle');
-let xAngle=-20,yAngle=-30,drag=null;
-function updateCube(){cube.style.transform='rotateX('+xAngle+'deg) rotateY('+yAngle+'deg)';angle.value=((yAngle%360)+360)%360;}
-stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,startX:xAngle,startY:yAngle};stage.setPointerCapture(e.pointerId);});
-stage.addEventListener('pointermove',e=>{if(!drag)return;yAngle=drag.startY+(e.clientX-drag.x)*.8;xAngle=Math.max(-80,Math.min(80,drag.startX-(e.clientY-drag.y)*.7));updateCube();});
-function stopDrag(){drag=null;}stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
-document.getElementById('turnLeft').addEventListener('click',()=>{yAngle-=35;updateCube();});
-document.getElementById('turnRight').addEventListener('click',()=>{yAngle+=35;updateCube();});
-document.getElementById('reset').addEventListener('click',()=>{xAngle=-20;yAngle=-30;updateCube();});
-angle.addEventListener('input',()=>{yAngle=Number(angle.value);updateCube();});updateCube();
+// Three-dimensional connection network. The canvas draws depth-aware links;
+// HTML bubbles are projected separately so their text always faces the viewer.
+const networkNodes=[
+ {id:'core',label:'ONLINE SHOPPING',sub:'central system',x:0,y:0,z:0,size:1.28,desc:'Online shopping is a connected system of people, companies, digital services, money and physical goods.'},
+ {id:'customer',label:'Customers',sub:'buyers · demand',x:-1.35,y:.35,z:1.1,size:1.18,desc:'Customers create demand, search for goods, compare offers, pay, receive orders and sometimes return them.'},
+ {id:'retailers',label:'Online retailers',sub:'shops · marketplaces',x:1.35,y:.3,z:.9,size:1.18,desc:'Retailers and marketplaces display products, set prices, manage orders and coordinate delivery and customer service.'},
+ {id:'products',label:'Products',sub:'goods · brands',x:-.25,y:1.55,z:-.85,size:1.02,desc:'Products, brands, availability, quality and price shape what people search for and buy.'},
+ {id:'payments',label:'Payments',sub:'checkout · transaction',x:1.95,y:-.7,z:.25,size:1.02,desc:'Payment services transfer money between customers, retailers and financial institutions.'},
+ {id:'delivery',label:'Delivery network',sub:'shipping · parcels',x:-1.95,y:.35,z:-.85,size:1.1,desc:'Carriers move parcels from warehouses and retailers to customers, parcel lockers or collection points.'},
+ {id:'advertising',label:'Advertising',sub:'search · social media',x:1.45,y:1.45,z:-.9,size:.94,desc:'Advertising platforms and social media expose customers to products and send potential buyers to retailers.'},
+ {id:'data',label:'Customer data',sub:'privacy · tracking',x:.55,y:-1.5,z:1.05,size:.92,desc:'Searches, clicks and purchases can be used to personalize recommendations and advertising. This also raises privacy and security questions.'},
+ {id:'warehouses',label:'Warehouses',sub:'stock · fulfilment',x:-1.55,y:-.85,z:-.55,size:.98,desc:'Warehouses store goods, track inventory and prepare orders for dispatch.'},
+ {id:'returns',label:'Returns & refunds',sub:'reverse logistics',x:-.8,y:-1.65,z:-1.1,size:.82,desc:'Returns connect customers, retailers, carriers and payment services. Returned goods may be inspected, restocked or recycled.'},
+ {id:'reviews',label:'Reviews & ratings',sub:'trust · feedback',x:.05,y:1.95,z:.65,size:.82,desc:'Reviews and ratings share buyer experiences and influence other customers’ purchase decisions.'},
+ {id:'environment',label:'Environment',sub:'packaging · emissions',x:-2.0,y:-1.15,z:.9,size:.9,desc:'Packaging, transport, returns, warehouses and data centres all have environmental effects.'},
+ {id:'suppliers',label:'Manufacturers & suppliers',sub:'production · sourcing',x:1.0,y:-.45,z:-1.75,size:.88,desc:'Manufacturers and suppliers produce goods and provide them to retailers or distribution centres.'},
+ {id:'competition',label:'Competition',sub:'prices · market',x:2.05,y:.95,z:1.0,size:.8,desc:'Retailers compete on price, selection, delivery speed, service and brand reputation.'},
+ {id:'search',label:'Search engines',sub:'product discovery',x:-2.35,y:1.2,z:.45,size:.74,desc:'Search engines help customers find products and shops. Search rankings and sponsored results affect visibility.'},
+ {id:'social',label:'Social media',sub:'trends · creators',x:2.25,y:1.8,z:-.3,size:.76,desc:'Social platforms spread trends, product demonstrations, creator recommendations and advertisements.'},
+ {id:'recommend',label:'Recommendations',sub:'personalised offers',x:.45,y:2.25,z:-.6,size:.7,desc:'Recommendation systems use product information and sometimes customer activity to suggest relevant items.'},
+ {id:'pricecompare',label:'Price comparison',sub:'offers · deals',x:-2.5,y:.15,z:1.3,size:.68,desc:'Price-comparison services help customers compare prices and offers across different retailers.'},
+ {id:'checkout',label:'Checkout',sub:'order confirmation',x:2.5,y:-.55,z:.95,size:.72,desc:'Checkout collects delivery and payment details and turns a shopping basket into an order.'},
+ {id:'bank',label:'Banks & card networks',sub:'financial institutions',x:2.65,y:-1.25,z:-.2,size:.7,desc:'Banks and card networks authorize and settle card payments between the customer and retailer.'},
+ {id:'fraud',label:'Fraud prevention',sub:'security checks',x:1.45,y:-1.8,z:.85,size:.62,desc:'Fraud-prevention systems check transactions for suspicious patterns and help protect accounts and payments.'},
+ {id:'cookies',label:'Cookies & tracking',sub:'online behaviour',x:-.15,y:-2.25,z:.95,size:.58,desc:'Cookies and similar technologies can remember sessions and measure activity, depending on settings and consent.'},
+ {id:'support',label:'Customer service',sub:'help · complaints',x:1.0,y:-2.1,z:-.85,size:.68,desc:'Customer service handles questions, delivery problems, complaints, cancellations and return requests.'},
+ {id:'inventory',label:'Inventory systems',sub:'stock information',x:-1.2,y:-1.45,z:-1.55,size:.65,desc:'Inventory systems tell retailers and warehouses which products are available and when stock needs replenishing.'},
+ {id:'packing',label:'Picking & packing',sub:'parcel preparation',x:-2.35,y:-.8,z:-1.3,size:.64,desc:'Warehouse workers and automated systems pick ordered items, pack them and prepare parcels for collection.'},
+ {id:'carriers',label:'Parcel carriers',sub:'postal & courier firms',x:-2.7,y:.65,z:-1.45,size:.72,desc:'Postal and courier companies collect, sort and transport parcels through delivery networks.'},
+ {id:'lastmile',label:'Last-mile delivery',sub:'to the customer',x:-1.35,y:.95,z:-2.0,size:.64,desc:'The last mile is the final part of delivery from a local depot to the customer or pickup location.'},
+ {id:'lockers',label:'Parcel lockers',sub:'pickup points',x:-.25,y:.55,z:-2.25,size:.55,desc:'Parcel lockers and pickup shops provide alternatives to home delivery.'},
+ {id:'packaging',label:'Packaging',sub:'boxes · materials',x:-2.5,y:-1.75,z:.25,size:.62,desc:'Packaging protects goods during shipping but also uses materials and creates waste.'},
+ {id:'datacentres',label:'Data centres',sub:'servers · energy',x:.95,y:-2.3,z:-1.65,size:.52,desc:'Websites, payment systems and cloud services rely on servers and data centres that consume energy.'},
+ {id:'consumerlaw',label:'Consumer rights',sub:'rules · protection',x:2.55,y:.25,z:-1.25,size:.64,desc:'Consumer-protection rules cover topics such as clear pricing, cancellation rights, warranties and data protection.'},
+ {id:'jobs',label:'Employment',sub:'retail · logistics',x:1.95,y:-1.85,z:-1.3,size:.58,desc:'Online shopping supports jobs in retail, software, warehouses, customer service and transport, while changing how these sectors work.'},
+ {id:'globaltrade',label:'Global trade',sub:'international supply',x:.05,y:.1,z:2.35,size:.72,desc:'Goods and components can cross borders between manufacturers, suppliers, warehouses and customers.'}
+];
+const networkEdges=[
+ ['core','customer'],['core','retailers'],['core','products'],['core','payments'],['core','delivery'],['core','advertising'],['core','warehouses'],['core','returns'],['core','environment'],
+ ['customer','retailers'],['customer','products'],['customer','search'],['customer','reviews'],['customer','checkout'],['customer','returns'],
+ ['retailers','products'],['retailers','payments'],['retailers','warehouses'],['retailers','inventory'],['retailers','suppliers'],['retailers','competition'],
+ ['search','retailers'],['social','advertising'],['advertising','retailers'],['advertising','data'],['reviews','products'],
+ ['checkout','payments'],['payments','bank'],['payments','fraud'],
+ ['suppliers','products'],['suppliers','globaltrade'],['globaltrade','warehouses'],
+ ['warehouses','inventory'],['warehouses','packing'],['packing','carriers'],['packing','packaging'],
+ ['carriers','delivery'],['delivery','lastmile'],['lastmile','customer'],['lastmile','lockers'],
+ ['returns','customer'],['returns','retailers'],['returns','environment'],['support','customer'],
+ ['data','recommend'],['data','cookies'],['data','datacentres'],
+ ['competition','pricecompare'],['consumerlaw','customer'],['consumerlaw','retailers'],
+ ['jobs','warehouses'],['jobs','carriers']
+];
+const stage=document.getElementById('networkStage'),canvas=document.getElementById('networkCanvas'),ctx=canvas.getContext('2d'),bubbleLayer=document.getElementById('networkBubbles');
+let rotX=-.22,rotY=.35,dragging=false,lastX=0,lastY=0,spin=true,lastFrame=0,projected=[],zoom=1;
+const activePointers=new Map();let pinchStart=0,pinchZoom=1;
+const nodeById=Object.fromEntries(networkNodes.map(n=>[n.id,n]));
+networkNodes.forEach(n=>{
+ const el=document.createElement('button');el.className='network-node'+(n.id==='core'?' central':'');el.dataset.id=n.id;
+ el.innerHTML='<span>'+n.label+'</span><span class="node-sub">'+n.sub+'</span>';
+ el.addEventListener('click',()=>selectNetworkNode(n.id));bubbleLayer.appendChild(el);n.el=el;el.style.minWidth=(68+(n.size||.7)*44)+'px';el.style.maxWidth=(90+(n.size||.7)*62)+'px';
+});
+function selectNetworkNode(id){
+ const n=nodeById[id];document.querySelectorAll('.network-node').forEach(el=>el.classList.toggle('active',el.dataset.id===id));
+ document.getElementById('networkDetail').innerHTML='<b>'+n.label+'</b><p>'+n.desc+'</p>';
+}
+function resizeNetwork(){
+ const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function projectNode(n,w,h){
+ const sx=Math.sin(rotY),cx=Math.cos(rotY),sy=Math.sin(rotX),cy=Math.cos(rotX);
+ const x=n.x*cx-n.z*sx,z=n.x*sx+n.z*cx;
+ const y=n.y*cy-z*sy,zz=n.y*sy+z*cy;
+ const perspective=4.8/(4.8+zz);
+ return {x:w/2+x*Math.min(w*.23,150)*perspective*zoom,y:h/2+y*Math.min(h*.22,135)*perspective*zoom,scale:Math.max(.66,Math.min(1.13,perspective))*Math.min(1.22,Math.max(.9,zoom)),depth:zz};
+}
+function drawNetwork(t){
+ const r=stage.getBoundingClientRect(),w=r.width,h=r.height;
+ if(canvas.width===0||canvas.height===0)return;
+ if(spin&&!dragging)rotY+=.0018;
+ ctx.clearRect(0,0,w,h);
+ projected=networkNodes.map(n=>({n,...projectNode(n,w,h)}));
+ const pos=Object.fromEntries(projected.map(p=>[p.n.id,p]));
+ // Back-to-front links create a clear sense of depth.
+ networkEdges.forEach(([a,b])=>{
+  const p=pos[a],q=pos[b];if(!p||!q)return;
+  const depth=(p.depth+q.depth)/2,alpha=Math.max(.15,Math.min(.62,.55-depth*.09));
+  ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+  ctx.strokeStyle='rgba(86,112,83,'+alpha+')';ctx.lineWidth=1.1+((2-depth)*.35);ctx.stroke();
+ });
+ projected.sort((a,b)=>b.depth-a.depth);
+ projected.forEach(p=>{
+  const radius=(p.n.id==='core'?18:5.5+((p.n.size||.6)*5))*p.scale;
+  ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+  const grad=ctx.createRadialGradient(p.x-radius*.35,p.y-radius*.4,1,p.x,p.y,radius);
+  grad.addColorStop(0,p.n.id==='core'?'#d7e8c9':'#f8f2d8');grad.addColorStop(1,p.n.id==='core'?'#24543b':'#9a744e');
+  ctx.fillStyle=grad;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  p.n.el.style.left=p.x+'px';p.n.el.style.top=p.y+'px';p.n.el.style.zIndex=String(Math.round(100-p.depth*10));
+  p.n.el.style.transform='translate(-50%,-50%) scale('+(p.scale*(p.n.size||.7))+')';
+  p.n.el.style.opacity=String(Math.max(.72,Math.min(1,1-p.depth*.045)));
+ });
+}
+function animateNetwork(t){if(!lastFrame||t-lastFrame>20){drawNetwork(t);lastFrame=t;}requestAnimationFrame(animateNetwork);}
+function updateZoomLabel(){document.getElementById('networkZoomLabel').textContent='Zoom: '+Math.round(zoom*100)+'%';}
+function setZoom(v){zoom=Math.max(.65,Math.min(2.35,v));updateZoomLabel();}
+function pointerDistance(){const pts=[...activePointers.values()];if(pts.length<2)return 0;return Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);}
+stage.addEventListener('pointerdown',e=>{
+ activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ stage.setPointerCapture(e.pointerId);
+ if(activePointers.size===2){dragging=false;pinchStart=pointerDistance();pinchZoom=zoom;}
+ else if(activePointers.size===1){dragging=true;lastX=e.clientX;lastY=e.clientY;stage.classList.add('dragging');}
+});
+stage.addEventListener('pointermove',e=>{
+ if(!activePointers.has(e.pointerId))return;
+ activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0)setZoom(pinchZoom*d/pinchStart);dragging=false;return;}
+ if(!dragging)return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;rotY+=dx*.008;rotX=Math.max(-1.05,Math.min(1.05,rotX+dy*.008));lastX=e.clientX;lastY=e.clientY;
+});
+function stopDrag(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=0;dragging=activePointers.size===1; if(!dragging)stage.classList.remove('dragging');}
+stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
+stage.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9));},{passive:false});
+document.getElementById('networkZoomIn').addEventListener('click',()=>setZoom(zoom*1.18));
+document.getElementById('networkZoomOut').addEventListener('click',()=>setZoom(zoom/1.18));
+document.getElementById('networkSpin').addEventListener('click',e=>{spin=!spin;e.currentTarget.textContent=spin?'Pause rotation':'Start rotation';});
+document.getElementById('networkReset').addEventListener('click',()=>{rotX=-.22;rotY=.35;setZoom(1);spin=true;document.getElementById('networkSpin').textContent='Pause rotation';});
+if('ResizeObserver'in window)new ResizeObserver(resizeNetwork).observe(stage);else window.addEventListener('resize',resizeNetwork);
+resizeNetwork();selectNetworkNode('core');requestAnimationFrame(animateNetwork);
 </script>
 </body>
 </html>
+
