@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c2b">
+<title>Online Shopping | English Class Presentation</title>
+<style>
+:root{
+ --forest:#183c2b;--forest2:#24543b;--leaf:#39734d;--yellow:#f2d35e;
+ --paper:#fbfcf7;--white:#fff;--ink:#203329;--muted:#66756b;
+ --line:#e2e9df;--soft:#eff4ed;--shadow:0 10px 28px rgba(24,60,43,.08)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+button,select{font:inherit}
+.wrap{max-width:1080px;margin:auto;padding:22px 20px 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:850;letter-spacing:.04em;color:var(--forest)}
+.brand span{color:var(--leaf)}
+.pill{background:#f8efc5;color:#65551a;border-radius:30px;padding:7px 12px;font-size:.78rem;font-weight:700}
+.hero{padding:42px 0 24px}
+.kicker{color:var(--leaf);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:10px 0 14px;color:var(--forest)}
+h1 span{color:#b18e13}
+.hero p{max-width:700px;color:var(--muted);font-size:1.05rem;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:22px 0 25px}
+.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:17px 19px}
+.stat strong{display:block;color:var(--forest);font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:thin}
+nav button,.action{border:1px solid #d5e0d4;background:var(--white);color:var(--forest);border-radius:30px;padding:10px 15px;font-weight:700;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+nav button.active,nav button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:white}
+button:focus-visible,select:focus-visible,.bar:focus-visible,.year:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+nav button:active,.action:active{transform:scale(.98)}
+.page{display:none}.page.active{display:block}
+.panel{padding:clamp(17px,3vw,25px);margin-top:13px}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:17px}
+h2{font-size:clamp(1.25rem,3vw,1.7rem);margin:0;color:var(--forest)}
+.heading p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.year-tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:#65551a;background:#fbf4d8;border-radius:30px;padding:7px 10px;white-space:nowrap}
+.chart-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:18px;align-items:start}
+.chart{display:flex;flex-direction:column;gap:5px}
+.bar{width:100%;display:grid;grid-template-columns:minmax(112px,190px) 1fr 62px;gap:9px;align-items:center;border:0;text-align:left;background:transparent;padding:9px 8px;border-radius:11px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.bar:hover,.bar.selected{background:var(--soft)}
+.bar.selected{box-shadow:inset 4px 0 var(--yellow)}
+.bar-label{font-size:.86rem;line-height:1.25}
+.track{height:13px;border-radius:30px;background:#eaf0e8;overflow:hidden}
+.fill{height:100%;border-radius:30px;background:var(--leaf);transition:width .45s ease}
+.bar-value{text-align:right;font-size:.85rem;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums}
+.detail{background:var(--forest);color:white;border-radius:16px;padding:19px;min-height:190px}
+.detail .eyebrow{font-size:.7rem;letter-spacing:.12em;color:var(--yellow);font-weight:800}
+.detail .number{font-size:2.6rem;line-height:1.15;font-weight:850;margin:9px 0}
+.detail h3{margin:0;font-size:1.05rem}
+.detail p{color:#e0e9e1;font-size:.88rem;margin:8px 0}
+.detail small{display:block;color:#c5d5c8;margin-top:12px;font-size:.75rem}
+.source{font-size:.75rem;color:var(--muted);margin-top:17px}
+.hint{color:var(--muted);font-size:.82rem;margin:0 0 12px}
+.timeline{height:230px;display:flex;align-items:end;gap:6px;overflow-x:auto;padding:12px 4px 7px;border-bottom:1px solid #cbd8ca}
+.year{flex:1;min-width:31px;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;border:0;background:transparent;padding:0 2px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.year .column{width:min(100%,34px);background:var(--leaf);border-radius:6px 6px 2px 2px;min-height:2px;transition:height .4s}
+.year.selected .column,.year:hover .column{background:#b18e13;outline:2px solid var(--yellow);outline-offset:2px}
+.year b{font-size:.62rem}.year span{font-size:.66rem;color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.listbox{background:var(--soft);border-radius:15px;padding:16px}
+.listbox h3{margin:0 0 8px;color:var(--forest)}
+.point{padding:8px 0;border-bottom:1px solid #dce6da;font-size:.91rem}
+.point:last-child{border:0}.point span{display:block;color:var(--muted);font-size:.8rem}
+.model-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.stage{height:275px;display:grid;place-items:center;perspective:800px;background:radial-gradient(circle,#e9f0e5,#f7f9f4 70%);border-radius:15px;touch-action:none;cursor:grab;user-select:none}
+.cube{width:130px;height:130px;position:relative;transform-style:preserve-3d;transition:transform .08s linear}
+.face{position:absolute;width:130px;height:130px;display:grid;place-items:center;border:2px solid #fff9;background:var(--leaf);color:white;font-size:1.8rem;font-weight:850;backface-visibility:hidden}
+.front{transform:translateZ(65px)}.back{transform:rotateY(180deg) translateZ(65px);background:var(--forest)}
+.right{transform:rotateY(90deg) translateZ(65px);background:#b18e13;color:#24311f}
+.left{transform:rotateY(-90deg) translateZ(65px);background:#d9e7d6;color:var(--forest)}
+.top{transform:rotateX(90deg) translateZ(65px);background:#e8c94d;color:var(--forest)}
+.bottom{transform:rotateX(-90deg) translateZ(65px);background:#315c40}
+.model-copy p{color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.action.primary{background:var(--forest);color:white;border-color:var(--forest)}
+input[type=range]{width:100%;accent-color:var(--leaf)}
+.note{background:#fbf4d8;border-left:4px solid var(--yellow);border-radius:0 12px 12px 0;padding:12px 14px;color:#5f542c;font-size:.83rem;margin-top:17px}
+footer{padding-top:18px;color:var(--muted);font-size:.76rem}
+@media(max-width:740px){.chart-layout,.model-layout{grid-template-columns:1fr}.detail{min-height:150px}.heading{display:block}.year-tag{display:inline-block;margin-top:9px}}
+@media(max-width:540px){.wrap{padding:16px 12px 35px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.bar{grid-template-columns:minmax(92px,125px) 1fr 54px;gap:7px;padding:9px 4px}.bar-label{font-size:.77rem}.bar-value{font-size:.78rem}.split{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="brand">ONLINE <span>SHOPPING</span></div><div class="pill">ENGLISH CLASS PRESENTATION</div></header>
+<section class="hero">
+<div class="kicker">A closer look at online shopping</div>
+<h1>Shopping has<br>changed <span>forever.</span></h1>
+<p>How popular is online shopping? What do people buy, and what are its advantages and disadvantages? Explore the statistics by selecting the charts.</p>
+</section>
+<section class="stats">
+<div class="stat"><strong>$7,391 bn</strong><span>Global e-commerce sales in 2025*</span></div>
+<div class="stat"><strong>66%</strong><span>Bought clothing or sports goods online (2014)</span></div>
+<div class="stat"><strong>78.6%</strong><span>Cannot try products before buying (2019)</span></div>
+</section>
+<nav aria-label="Presentation sections">
+<button class="active" data-page="global" aria-pressed="true">Global companies</button>
+<button data-page="germany" aria-pressed="false">What people buy</button>
+<button data-page="reasons" aria-pressed="false">Advantages</button>
+<button data-page="disadvantages" aria-pressed="false">Disadvantages</button>
+<button data-page="growth" aria-pressed="false">Growth</button>
+<button data-page="model" aria-pressed="false">3D package</button>
+</nav>
+
+<section id="global" class="page active">
+<div class="panel">
+<div class="heading"><div><h2>The world's 10 biggest online retailers</h2><p>Gross merchandise value of B2C e-commerce companies, 2020</p></div><span class="year-tag">BILLION US DOLLARS</span></div>
+<div class="chart-layout"><div><div class="chart" id="chartGlobal"></div></div><aside class="detail" id="detailGlobal"></aside></div>
+<div class="source">Source shown in the original graphic: UNCTAD. Growth compared with 2019.</div>
+</div></section>
+
+<section id="germany" class="page">
+<div class="panel">
+<div class="heading"><div><h2>What do Germans buy online?</h2><p>Goods and services ordered online in the previous 12 months</p></div><span class="year-tag">2014 · 12,000 HOUSEHOLDS</span></div>
+<div class="chart-layout"><div class="chart" id="chartGoods"></div><aside class="detail" id="detailGoods"></aside></div>
+<div class="source">Source shown in the original graphic: Statista; 12,000 households surveyed in April/May 2014.</div>
+</div></section>
+
+<section id="reasons" class="page">
+<div class="panel">
+<div class="heading"><div><h2>Why do people shop online?</h2><p>The most important advantages for German respondents</p></div><span class="year-tag">GERMANY · 2019</span></div>
+<div class="chart-layout"><div class="chart" id="chartReasons"></div><aside class="detail" id="detailReasons"></aside></div>
+<div class="source">Base: 1,054 respondents aged 14 and over, Germany, January 2019. Source: Bitkom.</div>
+</div></section>
+
+<section id="disadvantages" class="page">
+<div class="panel">
+<div class="heading"><div><h2>What are the disadvantages?</h2><p>Problems people associate with online orders</p></div><span class="year-tag">GERMANY · 2019</span></div>
+<div class="chart-layout"><div class="chart" id="chartDis"></div><aside class="detail" id="detailDis"></aside></div>
+<div class="source">Base: 1,000 respondents aged 16 and over, Germany, 30 Aug–11 Sep 2019. Multiple answers possible. Source: Pepper Media Holding / Statista.</div>
+</div>
+<div class="panel"><div class="heading"><div><h2>Advantages and disadvantages at a glance</h2><p>A short summary</p></div></div>
+<div class="split">
+<div class="listbox"><h3>＋ Advantages</h3>
+<div class="point"><b>Convenience</b><span>Shopping at any time of day.</span></div>
+<div class="point"><b>Home delivery</b><span>Products are delivered to your home.</span></div>
+<div class="point"><b>More choice</b><span>Many products and brands in one place.</span></div>
+<div class="point"><b>Price comparison</b><span>It is easy to compare different offers.</span></div>
+</div>
+<div class="listbox"><h3>－ Disadvantages</h3>
+<div class="point"><b>No try-on</b><span>You cannot touch or try the product first.</span></div>
+<div class="point"><b>Delivery costs</b><span>Shipping can make products more expensive.</span></div>
+<div class="point"><b>Less personal advice</b><span>There may be no direct help from staff.</span></div>
+<div class="point"><b>Waiting time</b><span>You cannot take the product home immediately.</span></div>
+</div>
+</div></div>
+</section>
+
+<section id="growth" class="page">
+<div class="panel">
+<div class="heading"><div><h2>Global e-commerce sales</h2><p>Worldwide retail e-commerce sales from 2014 to 2025</p></div><span class="year-tag">BILLION US DOLLARS</span></div>
+<p class="hint">Tap a year to see its exact value.</p><div class="timeline" id="worldTime"></div><div class="detail" id="worldInfo" style="margin-top:15px"></div>
+<div class="source">Values taken from the supplied graphic. 2022–2025 are marked with an asterisk in the original graphic.</div>
+</div>
+<div class="panel">
+<div class="heading"><div><h2>Online sales in Germany</h2><p>Net online retail sales, 2000–2026 forecast</p></div><span class="year-tag">BILLION EUROS</span></div>
+<p class="hint">Tap a year to see its exact value.</p><div class="timeline" id="deTime"></div><div class="detail" id="deInfo" style="margin-top:15px"></div>
+<div class="source">Source: IFH Köln, March 2026. 2026P means forecast. The graphic states that 2025 sales were €92.3 bn, or approx. €103 bn including second-hand goods.</div>
+</div>
+</section>
+
+<section id="model" class="page">
+<div class="panel">
+<div class="heading"><div><h2>From click to delivery</h2><p>A simple 3D model of an online shopping package</p></div><span class="year-tag">INTERACTIVE MODEL</span></div>
+<div class="model-layout">
+<div class="stage" id="stage" aria-label="Drag to rotate the 3D package"><div class="cube" id="cube">
+<div class="face front">BOX</div><div class="face back">SHOP</div><div class="face right">→</div><div class="face left">€</div><div class="face top">ONLINE</div><div class="face bottom">✓</div>
+</div></div>
+<div class="model-copy"><h2>How it works</h2><p>First, a customer chooses a product online. The shop processes the order, packs the item and sends it to the customer.</p>
+<p><b>Try it:</b> Drag the package with your finger or use the buttons.</p>
+<div class="actions"><button class="action primary" id="turnLeft">Turn left</button><button class="action primary" id="turnRight">Turn right</button><button class="action" id="reset">Reset</button></div>
+<label for="angle">Rotation</label><input id="angle" type="range" min="0" max="360" value="0">
+</div>
+</div>
+</div></section>
+<div class="note"><b>Note:</b> The statistics come from different years and surveys. They should not be treated as one single survey or compared directly.</div>
+<footer>Interactive presentation for English class · Tap any chart bar or year to explore the data.</footer>
+</main>
+<script>
+const data={
+global:{chart:'chartGlobal',detail:'detailGlobal',unit:'bn USD',items:[
+['Alibaba',1145,'China','+20.1% compared with 2019'],['Amazon',575,'USA','+38.0% compared with 2019'],['JD.com',379,'China','+25.4% compared with 2019'],['Pinduoduo',242,'China','+65.9% compared with 2019'],['Shopify',120,'Canada','+95.6% compared with 2019'],['eBay',100,'USA','+17.0% compared with 2019'],['Meituan',71,'China','+24.6% compared with 2019'],['Walmart',64,'USA','+72.4% compared with 2019'],['Uber',58,'USA','−10.9% compared with 2019'],['Rakuten',42,'Japan','+24.2% compared with 2019']]},
+goods:{chart:'chartGoods',detail:'detailGoods',unit:'%',items:[
+['Clothing and sports goods',66,'The most popular category in this graphic.'],['Consumer goods (furniture, toys)',51,'Just over half of respondents.'],['Books, e-books and newspapers',50,'Exactly half of respondents.'],['Holiday accommodation',46,'A service rather than a physical product.'],['Event tickets',43,'Tickets for events.'],['Films and music',38,'Media products.'],['Electrical goods',37,'Electrical articles, as labelled in the graphic.'],['Software and video games',31,'Digital products.'],['Computers and accessories',31,'The same share as software and games.'],['Pharmaceuticals',28,'Medicines and pharmaceutical products.'],['Telecommunication services',25,'Services in telecommunications.'],['Groceries and everyday goods',15,'The lowest share in this graphic.']]},
+reasons:{chart:'chartReasons',detail:'detailReasons',unit:'%',items:[
+['No opening-hour restrictions',77,'People can shop at any time.'],['Home delivery',76,'Products are delivered to the customer.'],['Time savings',67,'There is no need to travel to a shop.'],['Greater product variety',66,'Customers can choose from more options.'],['Products not in local stores',53,'Some products are only easy to find online.'],['Lower prices',52,'Prices can be compared online.'],['More product information',50,'Customers can read details and reviews.'],['Extra discounts',31,'Online shops may offer special discounts.'],['Right of withdrawal',28,'Listed as an advantage in the original graphic.'],['No shops nearby',22,'Useful when there are no local shops.']]},
+dis:{chart:'chartDis',detail:'detailDis',unit:'%',items:[
+['Cannot try products first',78.6,'The most frequently mentioned disadvantage.'],['Shipping costs',61.6,'Delivery can add extra costs.'],['No personal advice or service',43.8,'Customers may miss face-to-face advice.'],['Complicated returns',33.6,'Returning an item can be inconvenient.'],['Longer delivery times',26.1,'Customers have to wait for the product.'],['High minimum order value',25.9,'Some shops require a minimum purchase.'],['Other',3.7,'Other disadvantages mentioned by respondents.']]}
+};
+const fmt=n=>String(n).replace('.',',');
+function showDetail(box,title,value,unit,desc,extra='Value from the supplied infographic.'){
+ box.innerHTML='<div class="eyebrow">SELECTED DATA</div><div class="number">'+fmt(value)+' '+unit+'</div><h3>'+title+'</h3><p>'+desc+'</p><small>'+extra+'</small>';
+}
+function drawBars(key){
+ const d=data[key],root=document.getElementById(d.chart),detail=document.getElementById(d.detail),max=Math.max(...d.items.map(x=>x[1]));
+ d.items.forEach((item,index)=>{
+  const b=document.createElement('button');b.type='button';b.className='bar';b.setAttribute('aria-label',item[0]+': '+fmt(item[1])+' '+d.unit);
+  b.innerHTML='<span class="bar-label"></span><span class="track"><span class="fill"></span></span><span class="bar-value"></span>';
+  b.querySelector('.bar-label').textContent=item[0];b.querySelector('.fill').style.width=(item[1]/max*100)+'%';b.querySelector('.bar-value').textContent=fmt(item[1])+' '+d.unit;
+  b.addEventListener('click',()=>{
+   root.querySelectorAll('.bar').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   showDetail(detail,item[0],item[1],d.unit,item[2],item[3]||'Value from the supplied infographic.');
+  });
+  root.appendChild(b);
+  if(index===0){b.classList.add('selected');showDetail(detail,item[0],item[1],d.unit,item[2],item[3]||'Value from the supplied infographic.');}
+ });
+}
+drawBars('global');drawBars('goods');drawBars('reasons');drawBars('dis');
+document.querySelectorAll('nav button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>{x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',x===button?'true':'false');});
+  document.querySelectorAll('.page').forEach(page=>page.classList.toggle('active',page.id===button.dataset.page));
+ });
+});
+const world=[['2014',1336],['2015',1548],['2016',1845],['2017',2382],['2018',2982],['2019',3351],['2020',4248],['2021',4938],['2022*',5542],['2023*',6151],['2024*',6767],['2025*',7391]];
+const germany=[['2000',1.3],['2001',1.6],['2002',2.2],['2003',3],['2004',4.4],['2005',6.4],['2006',8.4],['2007',10.4],['2008',12.6],['2009',15.7],['2010',20.2],['2011',24.4],['2012',28.1],['2013',32],['2014',35.7],['2015',39.9],['2016',44.3],['2017',49],['2018',53.4],['2019',59.2],['2020',73],['2021',87],['2022',84.7],['2023',85.5],['2024',88.8],['2025',92.3],['2026P',96.3]];
+function drawTimeline(id,info,values,unit,description){
+ const root=document.getElementById(id),box=document.getElementById(info),max=Math.max(...values.map(x=>x[1]));
+ values.forEach((v,i)=>{
+  const btn=document.createElement('button');btn.type='button';btn.className='year';btn.setAttribute('aria-label',v[0]+': '+fmt(v[1])+' '+unit);
+  btn.innerHTML='<b>'+fmt(v[1])+'</b><i class="column"></i><span>'+v[0]+'</span>';
+  btn.querySelector('.column').style.height=(v[1]/max*78)+'%';
+  btn.addEventListener('click',()=>{
+   root.querySelectorAll('.year').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');
+   showDetail(box,v[0],v[1],unit,description(v[0],v[1]),v[0].includes('*')||v[0].includes('P')?'Asterisk / P follows the original graphic.':'Value from the supplied infographic.');
+  });
+  root.appendChild(btn);if(i===values.length-1)btn.click();
+ });
+}
+drawTimeline('worldTime','worldInfo',world,'bn USD',(y,v)=>'Global retail e-commerce sales in '+y.replace('*','')+' were '+v.toLocaleString('en-US')+' billion US dollars.');
+drawTimeline('deTime','deInfo',germany,'bn EUR',(y,v)=>'German net online retail sales in '+y+' were '+fmt(v)+' billion euros.');
+const stage=document.getElementById('stage'),cube=document.getElementById('cube'),angle=document.getElementById('angle');
+let xAngle=-20,yAngle=-30,drag=null;
+function updateCube(){cube.style.transform='rotateX('+xAngle+'deg) rotateY('+yAngle+'deg)';angle.value=((yAngle%360)+360)%360;}
+stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,startX:xAngle,startY:yAngle};stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{if(!drag)return;yAngle=drag.startY+(e.clientX-drag.x)*.8;xAngle=Math.max(-80,Math.min(80,drag.startX-(e.clientY-drag.y)*.7));updateCube();});
+function stopDrag(){drag=null;}stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
+document.getElementById('turnLeft').addEventListener('click',()=>{yAngle-=35;updateCube();});
+document.getElementById('turnRight').addEventListener('click',()=>{yAngle+=35;updateCube();});
+document.getElementById('reset').addEventListener('click',()=>{xAngle=-20;yAngle=-30;updateCube();});
+angle.addEventListener('input',()=>{yAngle=Number(angle.value);updateCube();});updateCube();
+</script>
+</body>
+</html>
